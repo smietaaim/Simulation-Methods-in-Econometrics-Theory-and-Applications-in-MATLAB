@@ -26,3 +26,19 @@ This project has been accepted into the [MathWorks Book Program](https://nl.math
 ## Companion Website
 
 This repository contains the source files for the book and accompanying materials. The companion website is available at [smietaaim.github.io](https://smietaaim.github.io).
+
+## Contributors
+
+This book is authored and directed by Tunga Kantarcı, with exercise development and MATLAB coding contributions from Elisabeth Beusch and BSc and MSc students:
+
+* Elisabeth Beusch
+* Akash Boelens
+* Jesper Eizenga
+* Hartog Horsch
+* Renata-Maria Istrătescu
+* Noortje Kamphuis
+* Mats van der Meijde
+* Robin van der Meulen
+* Quinten Salomons
+* Simonas Stravinskas
+* Jelmer Wieringa
