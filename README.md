@@ -29,16 +29,4 @@ This repository contains the source files for the book and accompanying material
 
 ## Contributors
 
-This book is authored and directed by Tunga Kantarcı, with exercise development and MATLAB coding contributions from Elisabeth Beusch and BSc and MSc students:
-
-* Elisabeth Beusch
-* Akash Boelens
-* Jesper Eizenga
-* Hartog Horsch
-* Renata-Maria Istrătescu
-* Noortje Kamphuis
-* Mats van der Meijde
-* Robin van der Meulen
-* Quinten Salomons
-* Simonas Stravinskas
-* Jelmer Wieringa
+This book is authored and directed by Tunga Kantarcı, with exercise development and MATLAB coding contributions from Elisabeth Beusch and BSc and MSc students: Elisabeth Beusch, Akash Boelens, Jesper Eizenga, Hartog Horsch, Renata-Maria Istrătescu, Noortje Kamphuis, Mats van der Meijde, Robin van der Meulen, Quinten Salomons, Simonas Stravinskas, and Jelmer Wieringa.
