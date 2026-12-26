@@ -19,7 +19,6 @@ close all;
 rng(1); 
 
 % 3.2. Define the sample-size grid
-% N_grid = [100,1000,10000,25000,50000];
 N_grid = [100,200,500,1000,2000,5000,10000,15000,25000,35000,50000];
 
 % 3.3. Determine the number of sample-size scenarios
