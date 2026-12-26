@@ -1,4 +1,5 @@
-%% Exercise - Convergence rate and asymptotic normality of the indirect inference estimator
+% Exercise - Convergence rate and asymptotic normality of the indirect 
+% inference estimator
 
 %% 1. Aim of the exercise
 
@@ -130,46 +131,46 @@ std_zt = std(Z_T,0,1);
 figure('Position',[100 100 1000 1000]);
 % Retain existing plots when adding new curves
 hold on
-% 6.4. Plot the empirical mean plus or minus one standard deviation
+% Plot the empirical mean plus or minus one standard deviation
 fill([T_grid,fliplr(T_grid)], ...
     [mean_zt + std_zt,fliplr(mean_zt - std_zt)], ...
     [0.301 0.745 0.933], ...
     'FaceAlpha',0.25, ...
     'EdgeColor','none', ...
     'DisplayName','Empirical \pm 1 std. dev.');
-% 6.5. Plot the Monte Carlo mean of the scaled II errors
+% Plot the Monte Carlo mean of the scaled II errors
 plot(T_grid,mean_zt, ...
     'Color',[0.000 0.000 0.000], ...
     'DisplayName','Sample mean of Z_T');
-% 6.6. Plot the positive theoretical asymptotic standard deviation
+% Plot the positive theoretical asymptotic standard deviation
 yline(sigma_II,':', ...
     'Color',[1.000 0.000 0.000], ...
     'DisplayName', ...
     sprintf('Theoretical \\pm\\sigma_{II} = \\pm%.2f',sigma_II));
-% 6.7. Plot the negative theoretical asymptotic standard deviation
+% Plot the negative theoretical asymptotic standard deviation
 yline(-sigma_II,':', ...
     'Color',[1.000 0.000 0.000]);
-% 6.8. Plot the horizontal reference line at zero
+% Plot the horizontal reference line at zero
 yline(0,':', ...
     'Color',[0.500 0.500 0.500]);
-% 6.9. Set logarithmic scale and major ticks
+% Set logarithmic scale and major ticks
 set(gca,'XScale','log', ...
         'XMinorTick','off', ...
         'XTick',T_grid);
-% 6.10. Set the x-axis limits
+% Set the x-axis limits
 xlim([min(T_grid) max(T_grid)]);
-% 6.11. Set the y-axis limits
+% Set the y-axis limits
 ylim([-4 4]);
-% 6.12. Add title
+% Add title
 title(['Fig. 2. Structural rate: ' ...
     'Z_T = \surd{T}(\theta_{II} - \theta_0) = O_p(1)']);
-% 6.13. Add x-axis label
+% Add x-axis label
 xlabel('Sample size (T)');
-% 6.14. Add y-axis label
+% Add y-axis label
 ylabel('Scaled II statistic Z_T = \surd{T}(\theta_{II} - \theta_0)');
-% 6.15. Display the legend
+% Display the legend
 legend('show');
-% 6.16. Release the current figure
+% Release the current figure
 hold off
 
 %% 7. Plot asymptotic normality of the indirect inference estimator
@@ -182,67 +183,50 @@ z_grid = linspace(-6,6,300);
 
 % 7.3. Compute the theoretical asymptotic normal density
 norm_pdf = (1 / (sqrt(2 * pi) * sigma_II)) * ...
-    exp(-0.5*(z_grid / sigma_II).^2);
+    exp(-0.5 * (z_grid / sigma_II).^2);
 
 % 7.4. Create the figure
 figure('Position',[100 100 1200 450]);
-
-% 7.5. Add the overall figure title
+% Add the overall figure title
 sgtitle(['Fig. 3. Asymptotic normality of scaled statistic ' ...
     'Z_T = \surd{T}(\theta_{II} - \theta_0)'], ...
     'FontSize',11, ...
     'FontWeight','bold');
-
-% 7.6. Loop over selected sample sizes
+% Loop over selected sample sizes
 for p = 1:length(T_selected)
-
     % Identify the position of the selected sample size
     k = find(T_grid == T_selected(p),1);
-
     % Compute the empirical kernel density of the scaled II statistic
     [kde_pdf,~] = ksdensity(Z_T(:,k),z_grid);
-
     % Select the current subplot
     subplot(1,3,p);
-
     % Retain existing plots when adding new curves
     hold on
-    
     % Plot the empirical kernel density
     plot(z_grid,kde_pdf, ...
         'Color',[0.000 0.000 0.000], ...
         'DisplayName','Empirical KDE of Z_T');
-    
     % Plot the theoretical asymptotic normal density
     plot(z_grid,norm_pdf, ...
         'Color',[1.000 0.000 0.000], ...
         'DisplayName',sprintf('N(0, %.2f^2)',sigma_II));
-    
     % Plot the vertical reference line at zero
     xline(0,':', ...
         'Color',[0.500 0.500 0.500]);
-    
     % Set the x-axis limits
     xlim([-6 6]);
-    
     % Set the y-axis limits
     ylim([0 0.32]);
-    
     % Add subplot title
     title(sprintf('T = %d',T_grid(k)));
-    
     % Add x-axis label
     xlabel('Scaled statistic Z_T');
-    
     % Add y-axis label
     ylabel('Density');
-    
     % Display the legend in the final subplot
     if p == 3
         legend('show');
     end
-    
     % Release the current subplot
     hold off
-
 end
