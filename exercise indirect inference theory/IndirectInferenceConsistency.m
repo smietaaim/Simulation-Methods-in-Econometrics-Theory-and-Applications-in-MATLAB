@@ -1,6 +1,7 @@
 % Exercise - Consistency of the indirect inference estimator
 
 %% 1. Aim of the exercise
+
 % The aim of this exercise is to illustrate the consistency of the
 % indirect inference estimator as the sample size T increases, using
 % an MA(1) structural model,

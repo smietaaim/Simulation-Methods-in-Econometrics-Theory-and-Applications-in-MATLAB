@@ -194,39 +194,54 @@ sgtitle(['Fig. 3. Asymptotic normality of scaled statistic ' ...
     'FontWeight','bold');
 % Loop over selected sample sizes
 for p = 1:length(T_selected)
+
     % Identify the position of the selected sample size
     k = find(T_grid == T_selected(p),1);
+    
     % Compute the empirical kernel density of the scaled II statistic
     [kde_pdf,~] = ksdensity(Z_T(:,k),z_grid);
+    
     % Select the current subplot
     subplot(1,3,p);
+    
     % Retain existing plots when adding new curves
     hold on
+    
     % Plot the empirical kernel density
     plot(z_grid,kde_pdf, ...
         'Color',[0.000 0.000 0.000], ...
         'DisplayName','Empirical KDE of Z_T');
+    
     % Plot the theoretical asymptotic normal density
     plot(z_grid,norm_pdf, ...
         'Color',[1.000 0.000 0.000], ...
         'DisplayName',sprintf('N(0, %.2f^2)',sigma_II));
+    
     % Plot the vertical reference line at zero
     xline(0,':', ...
         'Color',[0.500 0.500 0.500]);
+    
     % Set the x-axis limits
     xlim([-6 6]);
+    
     % Set the y-axis limits
     ylim([0 0.32]);
+    
     % Add subplot title
     title(sprintf('T = %d',T_grid(k)));
+    
     % Add x-axis label
     xlabel('Scaled statistic Z_T');
+    
     % Add y-axis label
     ylabel('Density');
+    
     % Display the legend in the final subplot
     if p == 3
         legend('show');
     end
+    
     % Release the current subplot
     hold off
+
 end
