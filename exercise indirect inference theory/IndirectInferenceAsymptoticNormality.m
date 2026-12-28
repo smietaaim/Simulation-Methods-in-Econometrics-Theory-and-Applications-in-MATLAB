@@ -52,7 +52,7 @@ scaled_beta_err = sqrt_T_mat .* (beta_hat_mc - b_theta0);
 % 4.3. Compute the scaled indirect inference estimation errors
 Z_T = sqrt_T_mat .* (theta_ii_mc - theta_0);
 
-% 4.4. Compute the theoretical asymptotic variance of the auxiliary estimator
+% 4.4. Compute the asymptotic variance of the auxiliary estimator
 V_beta = 1 - 3 * (b_theta0^2) + 4 * (b_theta0^4);
 
 % 4.5. Compute the theoretical asymptotic standard deviation
@@ -61,7 +61,7 @@ sigma_beta = sqrt(V_beta);
 % 4.6. Compute the derivative of the binding function at theta_0
 b_prime_0 = (1 - theta_0^2) / ((1 + theta_0^2)^2);
 
-% 4.7. Compute the theoretical asymptotic standard deviation of the II estimator
+% 4.7. Compute the asymptotic standard deviation of the II estimator
 sigma_II = sqrt((1 + 1/R) * V_beta / (b_prime_0^2));
 
 %% 5. Plot convergence of the scaled auxiliary estimator
@@ -110,7 +110,7 @@ xlim([min(T_grid) max(T_grid)]);
 % Set the y-axis limits
 ylim([-2 2]);
 % Add title
-title(['Fig. 1. Auxiliary rate: ' ...
+title(['Fig. 5. Auxiliary rate: ' ...
     '\surd{T}(\beta_T - b(\theta_0)) = O_p(1)']);
 % Add x-axis label
 xlabel('Sample size (T)');
@@ -167,7 +167,7 @@ xlim([min(T_grid) max(T_grid)]);
 % Set the y-axis limits
 ylim([-4 4]);
 % Add title
-title(['Fig. 2. Structural rate: ' ...
+title(['Fig. 6. Structural rate: ' ...
     'Z_T = \surd{T}(\theta_{II} - \theta_0) = O_p(1)']);
 % Add x-axis label
 xlabel('Sample size (T)');
@@ -193,7 +193,7 @@ norm_pdf = (1 / (sqrt(2 * pi) * sigma_II)) * ...
 % 7.4. Create the figure
 figure('Position',[100 100 1200 450]);
 % Add the overall figure title
-sgtitle(['Fig. 3. Asymptotic normality of scaled statistic ' ...
+sgtitle(['Fig. 7. Asymptotic normality of scaled statistic ' ...
     'Z_T = \surd{T}(\theta_{II} - \theta_0)'], ...
     'FontSize',11, ...
     'FontWeight','bold');

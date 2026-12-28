@@ -85,7 +85,7 @@ for k = 1:N_T
         % Store the estimated auxiliary parameter
         beta_hat_mc(sim, k) = beta_hat_T;
 
-        % Generate common random numbers for indirect inference estimation
+        % Generate common random numbers for II estimation
         u_sim = randn(T + 1,R);
 
         % Construct the current innovations u_t
@@ -112,7 +112,7 @@ for k = 1:N_T
         % Compute the sum of squared u_(t-2)
         sum_u2_sq = sum(u2 .* u2,1);
 
-        % Estimate theta by minimizing the indirect inference objective
+        % Estimate theta by minimizing the II objective
         % Q(theta) over the interval [-0.99, 0.99]
         theta_ii_mc(sim,k) = ...
             fminbnd(@(th) ...
@@ -135,16 +135,16 @@ mae_beta_gap = mean(abs(beta_hat_mc - b_theta0),1);
 % 5.3. Compute the root mean squared error of the auxiliary estimates
 rmse_beta_gap = sqrt(mean((beta_hat_mc - b_theta0).^2,1));
 
-% 5.4. Compute the Monte Carlo mean of the indirect inference estimates
+% 5.4. Compute the Monte Carlo mean of the II estimates
 mean_theta_ii = mean(theta_ii_mc,1);
 
-% 5.5. Compute the standard deviation of the indirect inference estimates
+% 5.5. Compute the standard deviation of the II estimates
 std_theta_ii = std(theta_ii_mc,0,1);
 
-% 5.6. Compute the mean absolute error of the indirect inference estimates
+% 5.6. Compute the mean absolute error of the II estimates
 mae_theta_ii = mean(abs(theta_ii_mc - theta_0),1);
 
-% 5.7. Compute the root mean squared error of the indirect inference estimates
+% 5.7. Compute the root mean squared error of the II estimates
 rmse_theta_ii = sqrt(mean((theta_ii_mc - theta_0).^2,1));
 
 %% 6. Plot consistency of the indirect inference estimator
@@ -161,7 +161,7 @@ fill([T_grid, fliplr(T_grid)], ...
     'FaceAlpha',0.25, ...
     'EdgeColor','none', ...
     'DisplayName','Empirical \pm 1 std. dev.');
-% Plot the Monte Carlo mean of the indirect inference estimates
+% Plot the Monte Carlo mean of the II estimates
 plot(T_grid,mean_theta_ii, ...
     'Color',[0.000 0.000 0.000], ...
     'DisplayName','Sample mean of \theta_{II}');
@@ -178,7 +178,7 @@ xlim([min(T_grid) max(T_grid)]);
 % Set the y-axis limits
 ylim([0.15 0.85]);
 % Add title
-title('Fig. 1. Structural consistency');
+title('Fig. 3. Structural consistency');
 % Add x-axis label
 xlabel('Sample size (T)');
 % Add y-axis label
@@ -216,7 +216,7 @@ set(gca,'XScale','log', ...
 % Set the x-axis limits to the sample-size range
 xlim([min(T_grid) max(T_grid)]);
 % Add title
-title('Fig. 2. Error decay toward zero');
+title('Fig. 4. Error decay toward zero');
 % Add x-axis label
 xlabel('Sample size (T)');
 % Add y-axis label
