@@ -1,25 +1,32 @@
 function [Q,beta_tilde] = objective(theta_candidate, ...
     Z_sim,m,y0,W,beta_hat)
 %OBJECTIVE Compute the indirect inference quadratic objective function.
-% [Q,BETA_TILDE] = OBJECTIVE(THETA_CANDIDATE,Z_SIM,M,Y0,W,BETA_HAT)
-% simulates Geometric Brownian Motion (GBM) paths on a fine grid,
-% subsamples them at discrete intervals, estimates the auxiliary
-% parameters for each path, and computes the weighted quadratic
-% distance between observed and average simulated auxiliary estimates.
+%   [Q,BETA_TILDE] = OBJECTIVE(THETA_CANDIDATE,Z_SIM,M,Y0,W,BETA_HAT)
+%   simulates Geometric Brownian Motion (GBM) trajectories on a fine 
+%   grid, sub-samples them at discrete intervals, estimates the 
+%   auxiliary parameters on each simulated path, and returns the 
+%   weighted quadratic distance Q between the observed auxiliary vector 
+%   BETA_HAT and the average simulated auxiliary vector BETA_TILDE.
 %
-% Inputs:
-% theta_candidate - 2-by-1 structural parameter vector [mu; sigma]
-% Z_sim           - (T*m)-by-N_sim matrix of normal innovations (CRN)
-% m               - Number of discretization substeps per unit time
-% y0              - Initial value of the GBM process
-% W               - 2-by-2 positive definite weight matrix
-% beta_hat        - 2-by-1 observed auxiliary parameter vector
+%   Inputs:
+%       theta_candidate - 2-by-1 candidate structural parameter vector 
+%                         [mu; sigma]
+%       Z_sim           - (T*m)-by-N_sim matrix of standard normal 
+%                         innovations (CRN)
+%       m               - Scalar number of discretization sub-steps per 
+%                         unit time
+%       y0              - Scalar initial value of the GBM process
+%       W               - 2-by-2 positive definite weight matrix
+%       beta_hat        - 2-by-1 vector of auxiliary estimates from 
+%                         observed data
 %
-% Outputs:
-% Q          - Scalar weighted quadratic objective function value
-% beta_tilde - 2-by-1 average simulated auxiliary parameter vector
+%   Outputs:
+%       Q               - Scalar weighted quadratic objective function 
+%                         value
+%       beta_tilde      - 2-by-1 average simulated auxiliary parameter 
+%                         vector
 %
-% See also AUXILIARY, MAIN.
+%   See also AUXILIARY, MAIN.
 
 %% 1. Extract candidate drift (mu) and volatility (sigma)
 mu = theta_candidate(1);
