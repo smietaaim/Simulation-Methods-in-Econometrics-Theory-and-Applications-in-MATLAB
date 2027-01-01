@@ -89,10 +89,10 @@ log_post = @(b) -0.5 / sigma^2 * sum((y - b * x).^2) ...
     - 0.5 / v0 * (b - m0)^2;
 
 % 5.6. Initialize storage for Markov chain
-chain = zeros(n_iter,1);
+chain = zeros(n_iter, 1);
 
 % 5.7. Initialize storage for accepted proposals
-accepted = false(n_iter,1);
+accepted = false(n_iter, 1);
 
 % 5.8. Set initial state of Markov chain
 chain(1) = beta_init;
@@ -171,7 +171,7 @@ for k = 1:max_lag
 end
 
 % 6.11. Identify first non-positive sample autocorrelation
-first_nonpos = find(acf <= 0,1);
+first_nonpos = find(acf <= 0, 1);
 
 % 6.12. Compute inefficiency factor using truncated autocorrelation sum
 if isempty(first_nonpos)
@@ -193,21 +193,21 @@ ESS = R_post / IF;
 
 % 7.1. Display simulation settings
 fprintf('--- MCMC Step 1 Diagnostics (N = %d, R_post = %d) ---\n', ...
-    N,R_post);
+    N, R_post);
 
 % 7.2. Display true regression coefficient
-fprintf('True beta : %.4f\n',beta_true);
+fprintf('True beta : %.4f\n', beta_true);
 
 % 7.3. Display OLS estimate
-fprintf('OLS estimate : %.4f\n',beta_OLS);
+fprintf('OLS estimate : %.4f\n', beta_OLS);
 
 % 7.4. Display exact posterior mean and standard deviation
 fprintf('Exact posterior mean : %.4f (sd = %.4f)\n', ...
-    beta_post,sd_post);
+    beta_post, sd_post);
 
 % 7.5. Display MCMC posterior mean and standard deviation
 fprintf('MCMC posterior mean : %.4f (sd = %.4f)\n', ...
-    beta_MCMC,sd_MCMC);
+    beta_MCMC, sd_MCMC);
 
 % 7.6. Display post-burn-in acceptance rate
 fprintf('Post-burn-in acc. rate : %.1f%%\n', ...
@@ -219,77 +219,97 @@ fprintf('Lag-1 autocorrelation : %.3f\n', ...
 
 % 7.8. Display inefficiency factor and effective sample size
 fprintf('Inefficiency factor : %.2f (ESS = %.0f of %d draws)\n', ...
-    IF,ESS,R_post);
+    IF, ESS, R_post);
 
 %% 8. Markov-Chain Convergence
 
 % Create figure for Markov-chain convergence
 figure('Position',[100 100 1000 1000]);
+
 % Retain multiple plots on current axes
 hold on
+
 % Plot complete Markov chain in blue
-plot(1:n_iter,chain, ...
+plot(1:n_iter, chain, ...
     'Color',[0.000 0.000 1.000], ...
     'DisplayName','MCMC chain \beta^{(r)}');
+
 % Mark exact posterior mean with a black dashed horizontal line
 yline(beta_post, ...
-    'Color',[0.000 0.000 0.000], ...
-    'DisplayName','Theoretical posterior mean', ...
-        'LineStyle',':');
+    'Color', [0.000 0.000 0.000], ...
+    'DisplayName', 'Theoretical posterior mean', ...
+        'LineStyle', ':');
+
 % Mark burn-in cutoff with a red dotted vertical line
 xline(burn_in, ...
-    'LineStyle',':', ...
-    'Color',[1.000 0.000 0.000], ...
-    'DisplayName',sprintf('Burn-in cutoff (r = %d)',burn_in));
+    'LineStyle', ':', ...
+    'Color', [1.000 0.000 0.000], ...
+    'DisplayName', sprintf('Burn-in cutoff (r = %d)', burn_in));
+
 % Set vertical axis limits
 ylim([-105 10]);
+
 % Label horizontal axis
 xlabel('Iteration (r)');
+
 % Label vertical axis
 ylabel('Parameter draw \beta^{(r)}');
+
 % Display legend
 legend('show');
+
 % Release current axes
 hold off
+
 % Add figure title
-title('Fig. 1. Markov-Chain Convergence', ...
-    'FontSize',11,'FontWeight','bold');
+title('Fig. 3. Markov-Chain Convergence', ...
+    'FontSize', 11, 'FontWeight', 'bold');
 
 %% 9. Post-Burn-In Mixing
 
 % Create figure for post-burn-in mixing
-figure('Position',[100 100 1000 1000]);
+figure('Position', [100 100 1000 1000]);
+
 % Retain multiple plots on current axes
 hold on
+
 % Plot post-burn-in MCMC draws in blue
-plot(burn_in+1:n_iter,post_draws, ...
-    'Color',[0.000 0.000 1.000], ...
-    'DisplayName','Post-burn-in draws');
+plot(burn_in+1:n_iter, post_draws, ...
+    'Color', [0.000 0.000 1.000], ...
+    'DisplayName', 'Post-burn-in draws');
+
 % Mark exact posterior mean with a black dashed horizontal line
 yline(beta_post, ...
-    'LineStyle',':', ...
-    'Color',[0.000 0.000 0.000], ...
-    'DisplayName','Theoretical posterior mean');
+    'LineStyle', ':', ...
+    'Color', [0.000 0.000 0.000], ...
+    'DisplayName', 'Theoretical posterior mean');
+
 % Mark upper boundary of 95% posterior interval in red
-yline(beta_post + 1.96*sd_post, ...
-    'LineStyle',':', ...
-    'Color',[1.000 0.000 0.000], ...
-    'DisplayName','95% posterior interval');
+yline(beta_post + 1.96 * sd_post, ...
+    'LineStyle', ':', ...
+    'Color', [1.000 0.000 0.000], ...
+    'DisplayName', '95% posterior interval');
 % Mark lower boundary of 95% posterior interval in red
-yline(beta_post - 1.96*sd_post, ...
-    'LineStyle',':', ...
-    'Color',[1.000 0.000 0.000], ...
-    'HandleVisibility','off');
+yline(beta_post - 1.96 * sd_post, ...
+    'LineStyle', ':', ...
+    'Color', [1.000 0.000 0.000], ...
+    'HandleVisibility', 'off');
+
 % Set horizontal axis limits
 xlim([burn_in n_iter]);
+
 % Label horizontal axis
 xlabel('Iteration (r)');
+
 % Label vertical axis
 ylabel('Parameter draw \beta^{(r)}');
+
 % Display legend
 legend('show');
+
 % Release current axes
 hold off
+
 % Add figure title
-title('Fig. 2. Post-Burn-In Mixing', ...
-    'FontSize',11,'FontWeight','bold');
+title('Fig. 4. Post-Burn-In Mixing', ...
+    'FontSize', 11, 'FontWeight', 'bold');

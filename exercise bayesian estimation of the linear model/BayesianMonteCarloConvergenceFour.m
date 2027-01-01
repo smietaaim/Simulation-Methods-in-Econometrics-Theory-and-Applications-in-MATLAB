@@ -88,7 +88,7 @@ R_pilot = 100000;
 burn_p = 1000;
 
 % 5.4. Initialize storage for pilot draws
-pilot = zeros(R_pilot,1);
+pilot = zeros(R_pilot, 1);
 
 % 5.5. Initialize pilot chain at prior mean
 curr = m0;
@@ -148,7 +148,7 @@ for k = 1:max_lag
 end
 
 % 6.6. Identify first non-positive sample autocorrelation
-first_nonpos = find(acf <= 0,1);
+first_nonpos = find(acf <= 0, 1);
 
 % 6.7. Compute inefficiency factor using truncated autocorrelation sum
 if isempty(first_nonpos)
@@ -178,7 +178,7 @@ M = 1000;
 burn_in = 500;
 
 % 7.4. Specify numbers of post-burn-in MCMC draws
-R_grid = [10,100,200,500,1000,1500,2000,3000,4000,5000];
+R_grid = [10, 100, 200, 500, 1000, 1500, 2000, 3000, 4000, 5000];
 
 % 7.5. Determine maximum number of post-burn-in draws
 R_max = max(R_grid);
@@ -287,40 +287,52 @@ fprintf('MAE at R = 5000 : %.4f\n', mae_mc(end));
 % Create figure for Monte Carlo convergence rates
 figure('Position',[100 100 1000 1000]);
 hold on
+
 % Define smooth grid for theoretical convergence curves
 R_smooth = linspace(R_grid(1), R_grid(end), 400);
+
 % Compute reference convergence rate R^(-1/3)
 curve_cube = mae_mc(1) * (R_grid(1) ./ R_smooth).^(1/3);
+
 % Compute reference convergence rate R^(-1/2)
 curve_sqrt = mae_mc(1) * (R_grid(1) ./ R_smooth).^(1/2);
+
 % Compute reference convergence rate R^(-1)
 curve_inv = mae_mc(1) * (R_grid(1) ./ R_smooth);
+
 % Plot empirical Monte Carlo errors using a solid black line
-plot(R_grid,mae_mc,'LineStyle','-', ...
-    'Color',[0.000 0.000 0.000], ...
-    'DisplayName','Empirical MCMC error');
+plot(R_grid,mae_mc, 'LineStyle', '-', ...
+    'Color', [0.000 0.000 0.000], ...
+    'DisplayName', 'Empirical MCMC error');
+
 % Plot theoretical convergence rate R^(-1/2) in blue
 plot(R_smooth,curve_sqrt,'LineStyle',':', ...
-    'Color',[0.000 0.447 0.741], ...
-    'DisplayName','Theoretical rate: 1/\surd{R}');
+    'Color', [0.000 0.447 0.741], ...
+    'DisplayName', 'Theoretical rate: 1/\surd{R}');
+
 % Plot theoretical convergence rate R^(-1) in red
 plot(R_smooth,curve_inv,'LineStyle',':', ...
-    'Color',[1.000 0.000 0.000], ...
-    'DisplayName','Theoretical rate: 1/R');
+    'Color', [1.000 0.000 0.000], ...
+    'DisplayName', 'Theoretical rate: 1/R');
+
 % Plot theoretical convergence rate R^(-1/3) in orange
 plot(R_smooth,curve_cube,'LineStyle',':', ...
-    'Color',[0.850 0.325 0.098], ...
-    'DisplayName','Theoretical rate: 1/R^{1/3}');
+    'Color', [0.850 0.325 0.098], ...
+    'DisplayName', 'Theoretical rate: 1/R^{1/3}');
+
 % Add the figure title and axis labels
-title('Fig. 1. Monte Carlo convergence rates (N = 100)', ...
-    'FontSize',11,'FontWeight','bold');
+title('Fig. 6. Monte Carlo convergence rates (N = 100)', ...
+    'FontSize', 11, 'FontWeight', 'bold');
 xlabel('Number of post-burn-in MCMC draws (R)');
 ylabel('Average absolute distance between \beta_{MCMC} and \beta_{post}');
+
 % Display the legend
 legend('show');
+
 % Force axis limits
 xlim([0 R_max]);
 ylim([0 max(mae_mc) * 1.12]);
+
 % Release the current figure
 hold off
 
@@ -328,46 +340,62 @@ hold off
 
 % Create figure for Monte Carlo Central Limit Theorem
 figure('Position',[100 100 1000 1000]);
+
 % Retain multiple plots on current axes
 hold on
+
 % Define normal probability density function
 normal_pdf = @(g, mu, sd) (1 ./ (sd * sqrt(2*pi))) .* ...
     exp(-0.5 * ((g - mu) ./ sd).^2);
+
 % Define evaluation grid for scaled Monte Carlo errors
 z_grid = linspace(-4*sigma_MC, 4*sigma_MC, 400);
+
 % Estimate empirical density of scaled Monte Carlo errors
 f_kde = ksdensity(scaled_err, z_grid);
+
 % Evaluate theoretical Monte Carlo CLT density
 f_mc_clt = normal_pdf(z_grid, 0, sigma_MC);
+
 % Evaluate independent sampling benchmark density
 f_iid = normal_pdf(z_grid, 0, sd_post);
+
 % Plot empirical density of scaled Monte Carlo errors in red
-plot(z_grid,f_kde, ...
-    'Color',[1.000 0.000 0.000], ...
-    'DisplayName','Empirical KDE of \surdR(\beta_{MCMC} - \beta_{post})');
+plot(z_grid, f_kde, ...
+    'Color', [1.000 0.000 0.000], ...
+    'DisplayName', 'Empirical KDE of \surdR(\beta_{MCMC} - \beta_{post})');
+
 % Plot theoretical Monte Carlo CLT density in blue
 plot(z_grid,f_mc_clt, ...
-    'Color',[0.000 0.000 1.000], ...
-    'DisplayName',sprintf('MCMC CLT: N(0, %.2f^2)',sigma_MC));
+    'Color', [0.000 0.000 1.000], ...
+    'DisplayName', sprintf('MCMC CLT: N(0, %.2f^2)', sigma_MC));
+
 % Plot independent sampling benchmark density in black
-plot(z_grid,f_iid, ...
-    'Color',[0.000 0.000 0.000], ...
-    'DisplayName',sprintf('i.i.d. benchmark: N(0, %.2f^2)',sd_post));
+plot(z_grid, f_iid, ...
+    'Color', [0.000 0.000 0.000], ...
+    'DisplayName', sprintf('i.i.d. benchmark: N(0, %.2f^2)', sd_post));
+
 % Mark zero scaled error with a black dotted vertical line
 xline(0, ...
-    'LineStyle',':', ...
-    'Color',[0.000 0.000 0.000], ...
-    'HandleVisibility','off');
+    'LineStyle', ':', ...
+    'Color', [0.000 0.000 0.000], ...
+    'HandleVisibility', 'off');
+
 % Set horizontal axis limits
-xlim([-4*sigma_MC 4*sigma_MC]);
+xlim([-4 * sigma_MC 4 * sigma_MC]);
+
 % Label horizontal axis
 xlabel('Scaled Monte Carlo error \surdR(\beta_{MCMC} - \beta_{post})');
+
 % Label vertical axis
 ylabel('Density');
+
 % Display legend
 legend('show');
+
 % Release current axes
 hold off
+
 % Add figure title
-title('Fig. 2. Monte Carlo Central Limit Theorem (R = 5000)', ...
-    'FontSize',11,'FontWeight','bold');
+title('Fig. 7. Monte Carlo Central Limit Theorem (R = 5000)', ...
+    'FontSize', 11, 'FontWeight', 'bold');
